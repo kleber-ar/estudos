@@ -12,11 +12,9 @@ import {
 export const SideBar = () => {
   return (
     <Sheet>
-      <SheetTrigger>
-        <Button>
-          <ShoppingCart />
-          <p>Carrinho</p>
-        </Button>
+      <SheetTrigger render={<Button />}>
+        <ShoppingCart />
+        <span>Carrinho</span>
       </SheetTrigger>
       <SheetContent>
         <SheetHeader>
