@@ -1,0 +1,6 @@
+import { products } from "@/data/products";
+import type { Product } from "@/types/product";
+
+export const getAllProducts = async (): Promise<Product[]> => {
+  return products;
+};
