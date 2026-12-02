@@ -1,4 +1,7 @@
+"use client";
+
 import Image from "next/image";
+import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import type { Product } from "@/types/product";
 
@@ -7,6 +10,12 @@ type Props = {
 };
 
 export const ProductItem = ({ item }: Props) => {
+  const handleAddButton = () => {
+    toast("Adicionado ao carrinho", {
+      description: `${item.name} — R$ ${item.price.toFixed(2).replace(".", ",")}`,
+    });
+  };
+
   return (
     <div>
       <Image
@@ -19,8 +28,10 @@ export const ProductItem = ({ item }: Props) => {
 
       <div>
         <p>{item.name}</p>
-        <p>R${item.price.toFixed(2)}</p>
-        <Button className="block mx-auto mt-2 w-32">Adicionar</Button>
+        <p>R${item.price.toFixed(2).replace(".", ",")}</p>
+        <Button className="block mx-auto mt-2 w-32" onClick={handleAddButton}>
+          Adicionar
+        </Button>
       </div>
     </div>
   );
