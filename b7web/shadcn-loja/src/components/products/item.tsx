@@ -24,6 +24,7 @@ export const ProductItem = ({ item }: Props) => {
         height={300}
         src={item.image}
         alt={item.name}
+        loading="eager"
       />
 
       <div>
