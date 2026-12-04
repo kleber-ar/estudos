@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
+import { useCartStore } from "@/stores/cart-store";
 import type { Product } from "@/types/product";
 
 type Props = {
@@ -10,7 +11,10 @@ type Props = {
 };
 
 export const ProductItem = ({ item }: Props) => {
+  const { upsertCartItem } = useCartStore((state) => state);
+
   const handleAddButton = () => {
+    upsertCartItem(item, 1);
     toast("Adicionado ao carrinho", {
       description: `${item.name} — R$ ${item.price.toFixed(2).replace(".", ",")}`,
     });
