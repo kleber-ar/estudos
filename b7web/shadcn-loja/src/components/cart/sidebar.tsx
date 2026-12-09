@@ -11,9 +11,17 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { useCartStore } from "@/stores/cart-store";
+import type { Cart } from "@/types/cart";
+import { CartItem } from "./item";
 
 export const SideBar = () => {
   const { cart } = useCartStore((state) => state);
+
+  let subtotal = 0;
+  let item: Cart;
+  for (item of cart) {
+    subtotal += item.quantity * item.product.price;
+  }
 
   return (
     <Sheet>
@@ -29,9 +37,24 @@ export const SideBar = () => {
           <SheetTitle>Pedidos</SheetTitle>
         </SheetHeader>
 
+        <div>
+          {cart.map((item) => (
+            <CartItem key={item.product.id} item={item} />
+          ))}
+        </div>
+
         <Separator />
 
-        <Button className="w-50 mx-auto">Finalizar pedido</Button>
+        <div className="flex justify-between px-2">
+          <span className="font-bold">Subtotal:</span>
+          <span className="font-bold">R${subtotal.toFixed(2)}</span>
+        </div>
+
+        <Separator />
+
+        <Button className="w-50 mx-auto" disabled={!cart.length}>
+          Finalizar pedido
+        </Button>
       </SheetContent>
     </Sheet>
   );
