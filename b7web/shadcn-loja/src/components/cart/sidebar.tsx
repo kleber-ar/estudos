@@ -1,6 +1,7 @@
 "use client";
 
 import { ShoppingCart } from "lucide-react";
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import {
@@ -12,9 +13,11 @@ import {
 } from "@/components/ui/sheet";
 import { useCartStore } from "@/stores/cart-store";
 import type { Cart } from "@/types/cart";
+import { CheckoutDialog } from "../checkout/dialog";
 import { CartItem } from "./item";
 
 export const SideBar = () => {
+  const [checkoutOpen, setCheckoutOpen] = useState(false);
   const { cart } = useCartStore((state) => state);
 
   let subtotal = 0;
@@ -52,9 +55,15 @@ export const SideBar = () => {
 
         <Separator />
 
-        <Button className="w-50 mx-auto" disabled={!cart.length}>
+        <Button
+          className="w-50 mx-auto"
+          onClick={() => setCheckoutOpen(true)}
+          disabled={!cart.length}
+        >
           Finalizar pedido
         </Button>
+
+        <CheckoutDialog open={checkoutOpen} onOpenChange={setCheckoutOpen} />
       </SheetContent>
     </Sheet>
   );
