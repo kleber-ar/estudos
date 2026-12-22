@@ -40,7 +40,7 @@ export const SideBar = () => {
           <SheetTitle>Pedidos</SheetTitle>
         </SheetHeader>
 
-        <div>
+        <div className="overflow-y-auto">
           {cart.map((item) => (
             <CartItem key={item.product.id} item={item} />
           ))}
