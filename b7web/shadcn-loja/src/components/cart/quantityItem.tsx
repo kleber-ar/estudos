@@ -19,7 +19,7 @@ export const CartItemQuantity = ({ item }: Props) => {
   };
 
   return (
-    <div className="mr-4 flex items-center gap-4">
+    <div className="flex items-center gap-4">
       <Button size="icon-sm" onClick={handlePlusButton}>
         <PlusIcon />
       </Button>

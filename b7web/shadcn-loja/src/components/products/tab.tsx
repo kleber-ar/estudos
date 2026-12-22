@@ -46,7 +46,7 @@ export const ProductsTab = async () => {
       </TabsList>
       {tabs.map((item) => (
         <TabsContent
-          className="mx-auto my-8 gap-5 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6"
+          className="mx-auto px-2 my-8 gap-5 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6"
           key={item.title}
           value={item.value}
         >
