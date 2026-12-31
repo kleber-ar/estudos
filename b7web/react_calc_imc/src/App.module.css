@@ -17,13 +17,10 @@ body {
   display: flex;
   max-width: 900px;
   margin: auto;
+  gap: 40px;
 }
 
 .container .leftSide {
-  flex: 1;
-}
-
-.container .rightSide {
   flex: 1;
 }
 
@@ -59,4 +56,16 @@ body {
 
 .container .leftSide button:hover {
   opacity: 0.4;
+}
+
+.container .rightSide {
+  flex: 1;
+  display: flex;
+}
+
+.container .rightSide .grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
 }

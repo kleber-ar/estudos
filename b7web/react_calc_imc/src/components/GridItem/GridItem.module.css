@@ -1,0 +1,23 @@
+.main {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  border-radius: 10px;
+  color: #fff;
+}
+
+.gridIcon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  width: 70px;
+  height: 70px;
+  background-color: rgba(0, 0, 0, 0.1);
+}
+
+.gridTitle {
+  font-weight: bold;
+  font-size: 20px;
+}
